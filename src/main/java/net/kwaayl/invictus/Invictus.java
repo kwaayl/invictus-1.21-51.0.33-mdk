@@ -1,6 +1,10 @@
 package net.kwaayl.invictus;
 
 import com.mojang.logging.LogUtils;
+import net.kwaayl.invictus.block.ModBlocks;
+import net.kwaayl.invictus.item.ModCreativeModeTabs;
+import net.kwaayl.invictus.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -30,7 +34,13 @@ public class Invictus {
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
 
+        //Register Creative Mode Tabs above everything else (unsure if it matters anymore)
+        ModCreativeModeTabs.register(modEventBus);
 
+        //Register the mod items event bus
+        ModItems.register(modEventBus);
+        //Register the Blocks class
+        ModBlocks.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -41,8 +51,18 @@ public class Invictus {
     private void commonSetup(final FMLCommonSetupEvent event) {
     }
 
-    // Add the example block item to the building blocks tab
+    // Add example blocks to building blocks tab CREATIVE MODE TAB
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        //Add specific item to "INGREDIENTS" tab in creative
+        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
+            event.accept(ModItems.RAW_UMBRITE);
+            event.accept(ModItems.FLAWED_UMBRITE);
+        }
+
+        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS){
+            event.accept(ModBlocks.FLAWED_UMBRITE_BLOCK);
+            event.accept(ModBlocks.RAW_UMBRITE_BLOCK);
+        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
